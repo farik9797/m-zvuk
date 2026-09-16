@@ -1,9 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { PageRoute } from '../../types';
-import {
-  Phone, Mail, MapPin, Search, ShoppingCart, Heart, ArrowLeftRight, Menu, X, ChevronDown, Database, ArrowRight
-} from 'lucide-react';
+import { Menu, X, ChevronDown } from 'lucide-react';
 import { MOCK_CATEGORIES, getCategoryProductCount } from '../../data/mockData';
 import logoUrl from '../../assets/logo.png';
 
@@ -117,16 +115,13 @@ export const Header: React.FC = () => {
       <div className="bg-slate-900 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center flex-wrap gap-4 text-slate-300">
-            <a href="tel:+375333772873" className="flex items-center gap-1.5 hover:text-orange-400 font-semibold transition-colors">
-              <Phone className="w-3.5 h-3.5 text-orange-500" />
+            <a href="tel:+375333772873" className="hover:text-orange-400 font-semibold transition-colors">
               +375 (33) 377-28-73
             </a>
-            <a href="mailto:sales@mzvuk.by" className="flex items-center gap-1.5 hover:text-orange-400 transition-colors">
-              <Mail className="w-3.5 h-3.5 text-slate-400" />
+            <a href="mailto:sales@mzvuk.by" className="hover:text-orange-400 transition-colors">
               sales@mzvuk.by
             </a>
-            <span className="hidden md:flex items-center gap-1 text-slate-400">
-              <MapPin className="w-3.5 h-3.5" />
+            <span className="hidden md:inline text-slate-400">
               г. Гродно, ул. 17 Сентября, 49-11 • Пн-Сб
             </span>
             <span className="hidden lg:inline-block px-2 py-0.5 rounded bg-orange-500/10 text-orange-400 text-[12px] font-bold border border-orange-500/20">
@@ -137,10 +132,9 @@ export const Header: React.FC = () => {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsDataSyncOpen(true)}
-              className="flex items-center gap-1.5 px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-emerald-400 font-medium rounded-lg transition-colors border border-slate-700 text-[12px]"
+              className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-emerald-400 font-medium rounded-lg transition-colors border border-slate-700 text-[12px]"
               title="1C Синхронизация и экспорт номенклатуры"
             >
-              <Database className="w-3.5 h-3.5 text-emerald-400" />
               1С / Экспорт каталога
             </button>
 
@@ -185,9 +179,8 @@ export const Header: React.FC = () => {
               }}
               onFocus={() => setIsSearchOpen(true)}
               placeholder="Поиск по каталогу (например: Yamaha, Shure, микрофон)..."
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-100 focus:bg-white border border-slate-200 focus:border-orange-500 rounded-xl text-sm outline-none transition-all"
+              className="w-full pl-4 pr-20 py-2.5 bg-slate-100 focus:bg-white border border-slate-200 focus:border-orange-500 rounded-xl text-sm outline-none transition-all"
             />
-            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-3.5" />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
@@ -236,30 +229,28 @@ export const Header: React.FC = () => {
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-2">
-          {/* Wishlist */}
+        <div className="flex items-center gap-1.5">
+          {/* Wishlist — на мобильных доступно из бургер-меню */}
           <button
             onClick={() => setRoute('wishlist')}
-            className="relative p-2.5 text-slate-700 hover:text-orange-600 hover:bg-orange-50 rounded-xl transition-colors"
-            title="Избранное"
+            className="hidden md:flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-slate-700 hover:text-orange-600 hover:bg-orange-50 rounded-xl transition-colors"
           >
-            <Heart className="w-5 h-5" />
+            <span>Избранное</span>
             {wishlist.length > 0 && (
-              <span className="absolute -top-1 -right-1 w-5 h-5 bg-orange-600 text-white text-[12px] font-bold rounded-full flex items-center justify-center">
+              <span className="min-w-5 h-5 px-1.5 bg-orange-600 text-white text-[12px] font-bold rounded-full flex items-center justify-center">
                 {wishlist.length}
               </span>
             )}
           </button>
 
-          {/* Comparison */}
+          {/* Comparison — на мобильных доступно из бургер-меню */}
           <button
             onClick={() => setRoute('compare')}
-            className="relative p-2.5 text-slate-700 hover:text-orange-600 hover:bg-orange-50 rounded-xl transition-colors"
-            title="Сравнение"
+            className="hidden md:flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-slate-700 hover:text-orange-600 hover:bg-orange-50 rounded-xl transition-colors"
           >
-            <ArrowLeftRight className="w-5 h-5" />
+            <span>Сравнение</span>
             {compareList.length > 0 && (
-              <span className="absolute -top-1 -right-1 w-5 h-5 bg-slate-800 text-white text-[12px] font-bold rounded-full flex items-center justify-center">
+              <span className="min-w-5 h-5 px-1.5 bg-slate-800 text-white text-[12px] font-bold rounded-full flex items-center justify-center">
                 {compareList.length}
               </span>
             )}
@@ -268,22 +259,19 @@ export const Header: React.FC = () => {
           {/* Cart Button */}
           <button
             onClick={() => setIsCartOpen(true)}
-            className="flex items-center gap-3 px-3.5 py-2 bg-orange-50 border border-orange-200 hover:border-orange-500 rounded-xl transition-all group"
+            className="flex items-center gap-2.5 px-3.5 py-2 bg-orange-50 border border-orange-200 hover:border-orange-500 rounded-xl transition-all"
           >
-            <div className="relative">
-              <ShoppingCart className="w-5 h-5 text-orange-600 group-hover:scale-110 transition-transform" />
-              {cartTotalCount > 0 && (
-                <span className="absolute -top-2 -right-2.5 w-5 h-5 bg-orange-600 text-white text-[12px] font-bold rounded-full flex items-center justify-center shadow">
-                  {cartTotalCount}
-                </span>
-              )}
-            </div>
-            <div className="text-left hidden sm:block">
+            <div className="text-left">
               <span className="text-[12px] uppercase font-bold text-slate-500 block leading-none">Корзина</span>
-              <span className="text-xs font-extrabold text-slate-900 block mt-0.5">
+              <span className="hidden sm:block text-xs font-extrabold text-slate-900 mt-0.5 whitespace-nowrap">
                 {cartTotalBYN > 0 ? formatPrice(cartTotalBYN) : 'Пусто'}
               </span>
             </div>
+            {cartTotalCount > 0 && (
+              <span className="w-5 h-5 bg-orange-600 text-white text-[12px] font-bold rounded-full flex items-center justify-center shadow shrink-0">
+                {cartTotalCount}
+              </span>
+            )}
           </button>
         </div>
       </div>
@@ -371,10 +359,9 @@ export const Header: React.FC = () => {
                         setRoute('catalog');
                         setIsCatalogDropdownOpen(false);
                       }}
-                      className="px-3 py-1.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-sm transition-colors"
+                      className="px-3 py-1.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl shadow-sm transition-colors"
                     >
-                      <span>Весь каталог</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      Весь каталог
                     </button>
                   </div>
                 </div>
@@ -507,10 +494,9 @@ export const Header: React.FC = () => {
         {/* Call Back Request Button in Nav Bar */}
         <button
           onClick={() => setIsCallbackOpen(true)}
-          className="my-1.5 flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold rounded-xl text-xs shadow-sm shadow-orange-500/20 transition-all active:scale-95 shrink-0"
+          className="my-1.5 px-4 py-2 bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold rounded-xl text-xs shadow-sm shadow-orange-500/20 transition-all active:scale-95 shrink-0"
         >
-          <Phone className="w-3.5 h-3.5" />
-          <span>Заказать звонок</span>
+          Заказать звонок
         </button>
       </div>
     </nav>
