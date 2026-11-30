@@ -5,7 +5,6 @@ import { CategoriesGrid } from './CategoriesGrid';
 import { ProductShowcase } from './ProductShowcase';
 import { ServicesSection } from './ServicesSection';
 import { WhyUs } from './WhyUs';
-import { AudioConfigurator } from './AudioConfigurator';
 import { BrandCarousel } from './BrandCarousel';
 import { MOCK_NEWS, MOCK_ARTICLES } from '../../data/mockData';
 import { Newspaper, BookOpen, ArrowRight, Send, CheckCircle2, Phone, Mail } from 'lucide-react';
@@ -35,7 +34,6 @@ export const HomePage: React.FC = () => {
       <HeroSlider />
       <CategoriesGrid />
       <ProductShowcase />
-      <AudioConfigurator />
       <ServicesSection />
       <WhyUs />
       <BrandCarousel />

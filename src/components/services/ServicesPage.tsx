@@ -22,13 +22,13 @@ export const ServicesPage: React.FC = () => {
       {/* Page Title */}
       <div className="text-center max-w-3xl mx-auto space-y-3">
         <span className="text-xs font-bold text-orange-600 uppercase tracking-widest bg-orange-100 px-3 py-1 rounded-full">
-          Проектно-инсталляционный отдел ООО «Арт-Медиа Трейд»
+          Мастерская и сервисный центр в Гродно
         </span>
         <h1 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
-          Услуги по акустическому проектированию и монтажу
+          Ремонт инструментов и монтаж звукового оборудования
         </h1>
         <p className="text-xs md:text-sm text-slate-600 leading-relaxed">
-          Мы разрабатываем и реализуем проекты акустического оснащения любой сложности для коммерческих, государственных и частных объектов по Беларуси.
+          Мастерская отстраивает и ремонтирует инструменты, инженеры помогают подобрать комплект, монтажная бригада ставит звук на объектах. Ремонт усилителей, пультов и радиосистем — в собственном сервисном центре в Гродно.
         </p>
       </div>
 
